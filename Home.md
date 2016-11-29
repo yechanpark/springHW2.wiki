@@ -85,29 +85,29 @@ CourseDAO 객체를 @Autowired를 통해 Dependency Injection 받는다.
 <Dao>
 1. CourseDao.java : 
 DataSource 객체를 @Autowired를 통해 Dependency Injection 받고, 이는 JdbcTemplate 객체 생성 시 인자로 쓰인다.
-*public List<SemesterList> getSemesterList() : "SELECT distinct Year, Semester FROM course order by Year, Semester"
+* public List<SemesterList> getSemesterList() : "SELECT distinct Year, Semester FROM course order by Year, Semester"
 -> 수강했던 목록에서 학년도와 학기를 중복없이 오름차순으로 쿼리하여 SemesterList 타입으로 매핑하여 반환
-*public int getSumBySemester(int year, int semester) : "SELECT sum(CourseGrade) from course where Year=? and Semester=?"
+* public int getSumBySemester(int year, int semester) : "SELECT sum(CourseGrade) from course where Year=? and Semester=?"
 -> Year, Semester에 해당하는 과목들의 이수학점의 총합을 구하여 리턴
-*public List<String> getClassifiesLists() : "SELECT distinct Classify from course"
+* public List<String> getClassifiesLists() : "SELECT distinct Classify from course"
 -> 수강했던 목록에서 이수구분을 중복없이 쿼리하여 리턴
-*public int getTotalGradeByClassify(String classify) : "SELECT sum(CourseGrade) from course where Classify=?"
+* public int getTotalGradeByClassify(String classify) : "SELECT sum(CourseGrade) from course where Classify=?"
 -> 수강했던 목록에서 이수구분이 해당되는 모든 레코드의 이수 총합을 구하여 리턴
-*public List<Course> getCourses(int year, int semester) : "select * from course where year=? and semester=?"
+* public List<Course> getCourses(int year, int semester) : "select * from course where year=? and semester=?"
 -> 학년도, 학기에 들었던 Course 객체들을 리턴
-*public Course getCourse(String courseID) : "select * from course where CourseID=?"
+* public Course getCourse(String courseID) : "select * from course where CourseID=?"
 -> 해당 과목을 들었던 과목 중에서 찾아서 그 객체를 리턴
-*public List<Course> getRequestableCourses() : "select * from requestablecourses where CourseID not in (select CourseID from requestedcourses)"
+* public List<Course> getRequestableCourses() : "select * from requestablecourses where CourseID not in (select CourseID from requestedcourses)"
 -> '다음 학기에 들을 수 있는 과목 리스트' 중에서 '자신이 수강신청한 과목 리스트'를 제외한 Course 객체들을 리턴
-*public boolean doRequestCourse(Course course) : "insert into requestedcourses (CourseID, Year, Semester, CourseName, Classify, CourseGrade) values (?,?,?,?,?,?)"
+* public boolean doRequestCourse(Course course) : "insert into requestedcourses (CourseID, Year, Semester, CourseName, Classify, CourseGrade) values (?,?,?,?,?,?)"
 -> 실제 수강신청 로직
-*public List<Course> getRequestedCourses() : "select * from requestedcourses"
+* public List<Course> getRequestedCourses() : "select * from requestedcourses"
 -> 수강 신청 내역 전체 조회
-*public Course getRequestedCourse(String courseID) : "select * from requestedcourses where CourseID=?"
+* public Course getRequestedCourse(String courseID) : "select * from requestedcourses where CourseID=?"
 -> 특정 과목의 수강 신청 내역 조회
-*public boolean doDeleteRequestedCourse(String courseID) : "delete from requestedcourses where CourseID=?"
+* public boolean doDeleteRequestedCourse(String courseID) : "delete from requestedcourses where CourseID=?"
 -> 특정 과목 수강 신청 취소
-*public Course doRequestCourse(String courseID) : "select * from requestablecourses where CourseID=?"
+* public Course doRequestCourse(String courseID) : "select * from requestablecourses where CourseID=?"
 -> 다음 학기에 개설되는 강좌 테이블에서 특정 과목을 검색
 
 <DB>
