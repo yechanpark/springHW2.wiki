@@ -3,21 +3,16 @@ spring MVC 패턴을 사용하여 과제2를 수행한 springHW2.
 
 Model, View, Controller, Service, Dao 등을 사용.
 <Model>
-Course.java : 과목 정보
-SemesterList.java : xxxx학년 x학기 저장 정보
-
-
+1. Course.java : 과목 정보
+2. SemesterList.java : xxxx학년 x학기 저장 정보
 
 <View>
 *home.jsp : 프로젝트의 첫 화면. 학기별 이수 학점 조회, 이수 구분별 학점 조회, 수강 신청하기, 수강 신청 내역 조회 4가지 기능이 존재.
-
 1. 학기별 이수 학점 조회 : "${pageContext.request.contextPath}/Course/queryCoursesBySemester" URL Request
-
 2. 이수 구분별 학점 조회 : "${pageContext.request.contextPath}/Course/queryCoursesByClassify" URL Request
-
 3. 수강 신청하기 : "${pageContext.request.contextPath}/Request/getRequestableCourses" URL Request
-
 4. 수강 신청 내역 조회 : "${pageContext.request.contextPath}/Request/getRequestableCourses" URL Request
+
 
 
 *queryCoursesBySemester.jsp : 학기별 이수 학점 조회. xxxx학년도, x학기, 해당 학기 총점 , 링크 존재.
@@ -33,7 +28,6 @@ SemesterList.java : xxxx학년 x학기 저장 정보
 *alreadyListened.jsp : 이미 수강한 과목을 수강신청 했을 때. 돌아가기 버튼을 누르면 다시 수강 신청 가능 목록을 보여준다.
 
 *getRequestedCourses.jsp : 수강신청에 성공한 목록을 보여준다.
-
 
 
 
@@ -57,6 +51,8 @@ detail.jsp를 호출
 queryCoursesByClassify.jsp 호출
 
 
+
+
 3. RequestController.java : 수강신청 및 조회 담당.
 Class Level RequestMapping("/Request")
 CoursesService 객체를 @Autowired로 setter()를 통해 Dependency Injection 받는다.
@@ -78,6 +74,8 @@ getRequestedCourses.jsp 호출
 Method Level RequestMapping("/doDeleteRequestedCourse")
 getRequestedCourses.jsp 호출하여 다시 목록 갱신
 
+
+
 <Service>
 1. CoursesService.java : 과목에 관련된 서비스 수행
 CourseDAO 객체를 @Autowired를 통해 Dependency Injection 받는다.
@@ -92,6 +90,8 @@ CourseDAO 객체를 @Autowired를 통해 Dependency Injection 받는다.
 *public void doRequestCourse(String courseID) - 해당 과목코드의 과목 수강신청 수행
 *public List<Course> getRequestedCourses() - 수강신청 목록 반환
 *public boolean doDeleteRequestedCourse(String CourseID) - 해당 과목코드 수강신청 취소
+
+
 
 <Dao>
 1. CourseDao.java : 
@@ -120,6 +120,8 @@ DataSource 객체를 @Autowired를 통해 Dependency Injection 받고, 이는 Jd
 -> 특정 과목 수강 신청 취소
 *public Course doRequestCourse(String courseID) : "select * from requestablecourses where CourseID=?"
 -> 다음 학기에 개설되는 강좌 테이블에서 특정 과목을 검색
+
+
 
 <DB>
 1. course : 자신이 수강했던 강좌 테이블
