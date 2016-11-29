@@ -13,37 +13,37 @@ Model, View, Controller, Service, Dao 등을 사용.
 3. 수강 신청하기 : "${pageContext.request.contextPath}/Request/getRequestableCourses" URL Request
 4. 수강 신청 내역 조회 : "${pageContext.request.contextPath}/Request/getRequestableCourses" URL Request
 
-*queryCoursesBySemester.jsp : 학기별 이수 학점 조회. xxxx학년도, x학기, 해당 학기 총점 , 링크 존재.
+* queryCoursesBySemester.jsp : 학기별 이수 학점 조회. xxxx학년도, x학기, 해당 학기 총점 , 링크 존재.
 링크 클릭 시 xxxx학년도, x학기를 Controller에 인자로 넘기며 detail.jsp가 불린다.
 
-*detail.jsp : 학기별 이수 학점 상세 조회. 해당 학기에 들었던 모든 과목을 나열한다.
+* detail.jsp : 학기별 이수 학점 상세 조회. 해당 학기에 들었던 모든 과목을 나열한다.
 
-*queryCoursesByClassify.jsp : 이수 구분별 학점 조회. 모든 과목에 대한 이수구분을 기준으로 이수학점을 구하여 나열.
+* queryCoursesByClassify.jsp : 이수 구분별 학점 조회. 모든 과목에 대한 이수구분을 기준으로 이수학점을 구하여 나열.
 
-*getRequestableCoursesForm.jsp : 수강 신청 가능 목록을 보여준다. 링크를 누르면
+* getRequestableCoursesForm.jsp : 수강 신청 가능 목록을 보여준다. 링크를 누르면
 '다음 학기에 개설되는 강의 테이블' 에서 '현재 자신이 수강 신청한 강의 테이블'을 제외하고 보여준다.
 
-*alreadyListened.jsp : 이미 수강한 과목을 수강신청 했을 때. 돌아가기 버튼을 누르면 다시 수강 신청 가능 목록을 보여준다.
+* alreadyListened.jsp : 이미 수강한 과목을 수강신청 했을 때. 돌아가기 버튼을 누르면 다시 수강 신청 가능 목록을 보여준다.
 
-*getRequestedCourses.jsp : 수강신청에 성공한 목록을 보여준다.
+* getRequestedCourses.jsp : 수강신청에 성공한 목록을 보여준다.
 
 <Controller>
 1. HomeController.java : 
-*showHome() - home.jsp로 포워딩, RequestMapping("/")
+* showHome() - home.jsp로 포워딩, RequestMapping("/")
 
 2. CoursesController.java : 현재까지 수강한 과목의 조회 담당.
 Class Level RequestMapping("/Course").
 CoursesService 객체를 @Autowired로 setter()를 통해 Dependency Injection 받는다.
 
-*public String queryCoursesBySemester(Model model) - 학기별 조회
+* public String queryCoursesBySemester(Model model) - 학기별 조회
 Method Level RequestMapping("/queryCoursesBySemester"),
 queryCoursesBySemester.jsp를 호출
 
-*queryCoursesBySemesterDetail(Model model, int year, int semester) - year, semester에 해당하는 학기별 상세조회
+* queryCoursesBySemesterDetail(Model model, int year, int semester) - year, semester에 해당하는 학기별 상세조회
 Method Level RequestMapping("/queryCoursesBySemester/detail"),
 detail.jsp를 호출
 
-*public String queryCoursesByClassify(Model model) - 이수구분별 조회, Method Level RequestMapping("/queryCoursesByClassify")
+* public String queryCoursesByClassify(Model model) - 이수구분별 조회, Method Level RequestMapping("/queryCoursesByClassify")
 queryCoursesByClassify.jsp 호출
 
 3. RequestController.java : 수강신청 및 조회 담당.
