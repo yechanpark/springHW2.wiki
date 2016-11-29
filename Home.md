@@ -20,12 +20,12 @@ Model, View, Controller, Service, Dao 등을 사용.
 
 4. queryCoursesByClassify.jsp : 이수 구분별 학점 조회. 모든 과목에 대한 이수구분을 기준으로 이수학점을 구하여 나열.
 
-* getRequestableCoursesForm.jsp : 수강 신청 가능 목록을 보여준다. 링크를 누르면
+5. getRequestableCoursesForm.jsp : 수강 신청 가능 목록을 보여준다. 링크를 누르면
 '다음 학기에 개설되는 강의 테이블' 에서 '현재 자신이 수강 신청한 강의 테이블'을 제외하고 보여준다.
 
-* alreadyListened.jsp : 이미 수강한 과목을 수강신청 했을 때. 돌아가기 버튼을 누르면 다시 수강 신청 가능 목록을 보여준다.
+6. alreadyListened.jsp : 이미 수강한 과목을 수강신청 했을 때. 돌아가기 버튼을 누르면 다시 수강 신청 가능 목록을 보여준다.
 
-* getRequestedCourses.jsp : 수강신청에 성공한 목록을 보여준다.
+7. getRequestedCourses.jsp : 수강신청에 성공한 목록을 보여준다.
 
 <Controller>
 1. HomeController.java : 
