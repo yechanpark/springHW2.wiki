@@ -7,18 +7,18 @@ Model, View, Controller, Service, Dao 등을 사용.
 2. SemesterList.java : xxxx학년 x학기 저장 정보
 
 <View>
-*home.jsp : 프로젝트의 첫 화면. 학기별 이수 학점 조회, 이수 구분별 학점 조회, 수강 신청하기, 수강 신청 내역 조회 4가지 기능이 존재.
-1. 학기별 이수 학점 조회 : "${pageContext.request.contextPath}/Course/queryCoursesBySemester" URL Request
-2. 이수 구분별 학점 조회 : "${pageContext.request.contextPath}/Course/queryCoursesByClassify" URL Request
-3. 수강 신청하기 : "${pageContext.request.contextPath}/Request/getRequestableCourses" URL Request
-4. 수강 신청 내역 조회 : "${pageContext.request.contextPath}/Request/getRequestableCourses" URL Request
+1. home.jsp : 프로젝트의 첫 화면. 학기별 이수 학점 조회, 이수 구분별 학점 조회, 수강 신청하기, 수강 신청 내역 조회 4가지 기능이 존재.
+* 학기별 이수 학점 조회 : "${pageContext.request.contextPath}/Course/queryCoursesBySemester" URL Request
+* 이수 구분별 학점 조회 : "${pageContext.request.contextPath}/Course/queryCoursesByClassify" URL Request
+* 수강 신청하기 : "${pageContext.request.contextPath}/Request/getRequestableCourses" URL Request
+* 수강 신청 내역 조회 : "${pageContext.request.contextPath}/Request/getRequestableCourses" URL Request
 
-* queryCoursesBySemester.jsp : 학기별 이수 학점 조회. xxxx학년도, x학기, 해당 학기 총점 , 링크 존재.
+2. queryCoursesBySemester.jsp : 학기별 이수 학점 조회. xxxx학년도, x학기, 해당 학기 총점 , 링크 존재.
 링크 클릭 시 xxxx학년도, x학기를 Controller에 인자로 넘기며 detail.jsp가 불린다.
 
-* detail.jsp : 학기별 이수 학점 상세 조회. 해당 학기에 들었던 모든 과목을 나열한다.
+3. detail.jsp : 학기별 이수 학점 상세 조회. 해당 학기에 들었던 모든 과목을 나열한다.
 
-* queryCoursesByClassify.jsp : 이수 구분별 학점 조회. 모든 과목에 대한 이수구분을 기준으로 이수학점을 구하여 나열.
+4. queryCoursesByClassify.jsp : 이수 구분별 학점 조회. 모든 과목에 대한 이수구분을 기준으로 이수학점을 구하여 나열.
 
 * getRequestableCoursesForm.jsp : 수강 신청 가능 목록을 보여준다. 링크를 누르면
 '다음 학기에 개설되는 강의 테이블' 에서 '현재 자신이 수강 신청한 강의 테이블'을 제외하고 보여준다.
